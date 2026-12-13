@@ -31,7 +31,7 @@ modules:
     - key: fetch-compliance-policies
       name: Fetch Compliance Policies
       function: getPoliciesFn
-      actionVerb: GET
+      actionType: FETCH
       description: Searches Confluence for clinical safety, HIPAA, and regulatory
         guardrail pages.
       inputs:
@@ -45,7 +45,7 @@ modules:
     - key: run-guardrail-audit
       name: Run Guardrail Audit
       function: auditTicketFn
-      actionVerb: GET
+      actionType: FETCH
       description: Evaluates a Jira issue against deterministic clinical and
         data-privacy rules and updates labels.
       inputs:
@@ -58,7 +58,7 @@ modules:
     - key: create-audit-record
       name: Create Confluence Audit Record
       function: createConfluenceAuditFn
-      actionVerb: CREATE
+      actionType: CREATE
       description: Creates a structured compliance audit record page in Confluence and
         links it to the Jira issue.
       inputs:
@@ -89,6 +89,7 @@ modules:
         function: resolver
       render: native
       title: ClinicalGuard Compliance Status
+      icon: https://raw.githubusercontent.com/freshcanibowl/ClinicalGuard/main/.assets/panel-icon.svg
 
   function:
     - key: resolver
@@ -117,5 +118,5 @@ permissions:
 
 app:
   runtime:
-    name: nodejs20.x
+    name: nodejs22.x
   id: ari:cloud:ecosystem::app/6be4214d-0d56-47f4-8b2a-d0857b3a003f
