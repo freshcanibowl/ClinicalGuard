@@ -134,6 +134,8 @@ This repository includes an open-source SKILL.md file designed to pair with the 
 
 To verify all features end-to-end in under 3 minutes:
 
+**Note on the issue panel:** In the new Jira issue view, the ClinicalGuard Compliance Status panel appears under **View app actions** on the issue page (the "..." app actions button next to the work item summary). It is rendered as "ClinicalGuard Compliance Status" with a `DEV` tag in the development environment.
+
 ### Test 1: Seed Confluence Policy Context
 
 1. Open Confluence and create a space with key `MED`.
