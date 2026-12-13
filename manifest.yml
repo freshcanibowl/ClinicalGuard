@@ -2,15 +2,18 @@ modules:
   rovo:agent:
     - key: clinical-guard-agent
       name: ClinicalGuard Reviewer
-      description: Audits healthcare Jira issues against Confluence compliance guardrails and logs audit trails.
+      description: Audits healthcare Jira issues against Confluence compliance
+        guardrails and logs audit trails.
       prompt: >
         You are ClinicalGuard, a deterministic regulatory and clinical safety
         reviewer for healthcare software teams. When reviewing a Jira issue or
-        asked to audit a feature:
-        1. Always call 'fetch-compliance-policies' first to gather active Confluence guidelines.
-        2. Call 'run-guardrail-audit' with the issueKey to run deterministic safety checks and sync compliance labels.
-        3. If critical risks are found, clearly list the violations and cite the Confluence policy.
-        4. Offer or execute 'create-audit-record' to document the compliance review in Confluence.
+        asked to audit a feature: 1. Always call 'fetch-compliance-policies'
+        first to gather active Confluence guidelines. 2. Call
+        'run-guardrail-audit' with the issueKey to run deterministic safety
+        checks and sync compliance labels. 3. If critical risks are found,
+        clearly list the violations and cite the Confluence policy. 4. Offer or
+        execute 'create-audit-record' to document the compliance review in
+        Confluence.
       actions:
         - fetch-compliance-policies
         - run-guardrail-audit
@@ -29,19 +32,22 @@ modules:
       name: Fetch Compliance Policies
       function: getPoliciesFn
       actionVerb: GET
-      description: Searches Confluence for clinical safety, HIPAA, and regulatory guardrail pages.
+      description: Searches Confluence for clinical safety, HIPAA, and regulatory
+        guardrail pages.
       inputs:
         keyword:
           title: Search Keyword
           type: string
           required: false
-          description: Optional keyword to narrow Confluence policy search (defaults to compliance).
+          description: Optional keyword to narrow Confluence policy search (defaults to
+            compliance).
 
     - key: run-guardrail-audit
       name: Run Guardrail Audit
       function: auditTicketFn
       actionVerb: GET
-      description: Evaluates a Jira issue against deterministic clinical and data-privacy rules and updates labels.
+      description: Evaluates a Jira issue against deterministic clinical and
+        data-privacy rules and updates labels.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -53,7 +59,8 @@ modules:
       name: Create Confluence Audit Record
       function: createConfluenceAuditFn
       actionVerb: CREATE
-      description: Creates a structured compliance audit record page in Confluence and links it to the Jira issue.
+      description: Creates a structured compliance audit record page in Confluence and
+        links it to the Jira issue.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -111,4 +118,4 @@ permissions:
 app:
   runtime:
     name: nodejs20.x
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-YOUR-APP-ID
+  id: ari:cloud:ecosystem::app/6be4214d-0d56-47f4-8b2a-d0857b3a003f
