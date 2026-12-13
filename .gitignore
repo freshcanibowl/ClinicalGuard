@@ -1,0 +1,9 @@
+node_modules/
+npm-debug.log*
+.npm/
+.forge/
+src/frontend/index.js
+src/frontend/index.js.map
+dist/
+*.log
+.DS_Store

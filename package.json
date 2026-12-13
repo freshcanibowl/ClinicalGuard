@@ -1,0 +1,20 @@
+{
+  "name": "clinical-guard-rovo",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "lint": "forge lint",
+    "deploy": "forge deploy",
+    "tunnel": "forge tunnel",
+    "test": "node test/engine.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^4.1.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/react": "^10.10.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "^11.0.0"
+  }
+}

@@ -1,0 +1,114 @@
+modules:
+  rovo:agent:
+    - key: clinical-guard-agent
+      name: ClinicalGuard Reviewer
+      description: Audits healthcare Jira issues against Confluence compliance guardrails and logs audit trails.
+      prompt: >
+        You are ClinicalGuard, a deterministic regulatory and clinical safety
+        reviewer for healthcare software teams. When reviewing a Jira issue or
+        asked to audit a feature:
+        1. Always call 'fetch-compliance-policies' first to gather active Confluence guidelines.
+        2. Call 'run-guardrail-audit' with the issueKey to run deterministic safety checks and sync compliance labels.
+        3. If critical risks are found, clearly list the violations and cite the Confluence policy.
+        4. Offer or execute 'create-audit-record' to document the compliance review in Confluence.
+      actions:
+        - fetch-compliance-policies
+        - run-guardrail-audit
+        - create-audit-record
+
+  rovo:mcp:
+    - key: clinical-guard-mcp
+      name: ClinicalGuard MCP
+      tools:
+        - fetch-compliance-policies
+        - run-guardrail-audit
+        - create-audit-record
+
+  action:
+    - key: fetch-compliance-policies
+      name: Fetch Compliance Policies
+      function: getPoliciesFn
+      actionVerb: GET
+      description: Searches Confluence for clinical safety, HIPAA, and regulatory guardrail pages.
+      inputs:
+        keyword:
+          title: Search Keyword
+          type: string
+          required: false
+          description: Optional keyword to narrow Confluence policy search (defaults to compliance).
+
+    - key: run-guardrail-audit
+      name: Run Guardrail Audit
+      function: auditTicketFn
+      actionVerb: GET
+      description: Evaluates a Jira issue against deterministic clinical and data-privacy rules and updates labels.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key (e.g., MED-101).
+
+    - key: create-audit-record
+      name: Create Confluence Audit Record
+      function: createConfluenceAuditFn
+      actionVerb: CREATE
+      description: Creates a structured compliance audit record page in Confluence and links it to the Jira issue.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+        spaceKey:
+          title: Confluence Space Key
+          type: string
+          required: true
+        auditSummary:
+          title: Audit Findings Summary
+          type: string
+          required: true
+
+  trigger:
+    - key: clinical-guard-issue-trigger
+      function: onIssueChangeFn
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+
+  jira:issuePanel:
+    - key: clinical-guard-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ClinicalGuard Compliance Status
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: getPoliciesFn
+      handler: index.getPolicies
+    - key: auditTicketFn
+      handler: index.auditTicket
+    - key: createConfluenceAuditFn
+      handler: index.createConfluenceAudit
+    - key: onIssueChangeFn
+      handler: index.onIssueChange
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - write:confluence-content
+    - search:confluence
+    - storage:app
+
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-YOUR-APP-ID
