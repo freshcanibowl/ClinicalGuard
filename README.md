@@ -123,10 +123,12 @@ Follow the interactive prompts to install the app onto both Jira and Confluence 
 
 This repository includes an open-source SKILL.md file designed to pair with the ClinicalGuard MCP server (`rovo:mcp` module).
 
-1. Enable external MCP access for ClinicalGuard Rovo in Atlassian Administration → Apps → Connected apps.
-2. Connect your IDE agent (Claude Code, Cursor, or VS Code) to your site's Atlassian Remote MCP endpoint.
+**How MCP exposure works:** The app's three tools (`fetch-compliance-policies`, `run-guardrail-audit`, `create-audit-record`) are exposed through your site's **Atlassian MCP server** — the organization-level gateway (managed in Atlassian Administration → Connectors → Atlassian MCP server) that lets external AI tools like Claude.ai and ChatGPT connect to Atlassian apps. Because the app declares `rovo:mcp` and is installed on the site, its tools are discoverable through this server; no per-app configuration is needed.
+
+1. Verify the Atlassian MCP server is available for your site in Atlassian Administration → Connectors → Atlassian MCP server (it is enabled by default for Codegeist dev sites).
+2. Connect your IDE agent (Claude Code, Cursor, or VS Code) to your site's Atlassian Remote MCP endpoint (URL format: `https://mcp.atlassian.com/v1/site/{cloudId}` — the cloudId is visible in the MCP server admin page URL).
 3. Copy `SKILL.md` into your project's agent skills directory (e.g., `.claude/skills/clinicalguard-compliance/SKILL.md` or `.cursor/skills/`).
-4. Ask your AI coding assistant to implement a Jira ticket (e.g., "Implement MED-101"). The agent will automatically invoke `fetch-compliance-policies` and `run-guardrail-audit` before generating code.
+4. Ask your AI coding assistant to implement a Jira ticket (e.g., "Implement DESIGN-8"). The agent will automatically invoke `fetch-compliance-policies` and `run-guardrail-audit` before generating code.
 
 ---
 
